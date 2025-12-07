@@ -1,0 +1,29 @@
+### Health check
+GET https://notex-backend-970088505221.us-central1.run.app//health
+
+### Create note
+POST http://localhost:8080/notes
+Content-Type: application/json
+
+{
+  "title": "next nota 2",
+  "description": "Descripción de prueba"
+}
+
+### Get all notes
+GET http://localhost:8080/notes
+
+### Get note by ID
+GET http://localhost:8080/notes/vqQO6bVihulSLmzCwvzX
+
+### Update note by ID
+PUT http://localhost:8080/notes/TvdiOC9AcUUAPE3pa4IH
+Content-Type: application/json
+
+{
+  "title": "Nota actualizada 2",
+  "description": "Descripción actualizada 2"
+}
+
+### Delete note by ID
+DELETE http://localhost:8080/notes/vqQO6bVihulSLmzCwvzX

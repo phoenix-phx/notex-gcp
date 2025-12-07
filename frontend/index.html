@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoteX</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>NoteX</h1>
+      <p class="app-subtitle">Gestor simple de notas (GCP Demo)</p>
+    </header>
+
+    <section class="status-bar" id="status-bar" aria-live="polite">
+      <!-- Aquí mostraremos mensajes como "Cargando notas...", "Error...", etc. -->
+    </section>
+
+    <section class="note-form-section">
+      <h2 id="form-title">Crear nueva nota</h2>
+      <form id="note-form" autocomplete="off">
+        <!-- Campo oculto para saber si estamos editando una nota -->
+        <input type="hidden" id="note-id" />
+
+        <div class="form-group">
+          <label for="note-title">Título</label>
+          <input
+            type="text"
+            id="note-title"
+            name="title"
+            placeholder="Escribe el título de la nota"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="note-description">Descripción</label>
+          <textarea
+            id="note-description"
+            name="description"
+            placeholder="Escribe el contenido de la nota"
+            rows="4"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="save-button">Guardar nota</button>
+          <button type="button" id="cancel-edit-button" class="secondary-button" hidden>
+            Cancelar edición
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="notes-list-section">
+      <div class="notes-list-header">
+        <h2>Notas</h2>
+        <button type="button" id="reload-notes-button" class="secondary-button">
+          Recargar
+        </button>
+      </div>
+
+      <ul id="notes-list" class="notes-list">
+        <!-- Aquí se inyectarán las notas desde app.js -->
+      </ul>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

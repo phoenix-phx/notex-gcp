@@ -1,0 +1,219 @@
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+  line-height: 1.5;
+}
+
+/* Contenedor principal */
+.app-container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+/* Header */
+.app-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.app-subtitle {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* Barra de estado */
+.status-bar {
+  min-height: 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+/* Secciones */
+.note-form-section,
+.notes-list-section {
+  margin-bottom: 1.5rem;
+}
+
+/* Títulos de sección */
+.note-form-section h2,
+.notes-list-section h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Formulario */
+.form-group {
+  margin-bottom: 0.75rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+  color: #374151;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.2);
+}
+
+/* Botones */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+}
+
+#save-button {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 10px 15px rgba(37, 99, 235, 0.25);
+}
+
+#save-button:hover {
+  background: #1d4ed8;
+}
+
+.secondary-button {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.secondary-button:hover {
+  background: #d1d5db;
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Lista de notas */
+.notes-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.notes-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.note-item {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.note-main {
+  flex: 1;
+}
+
+.note-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.note-meta {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.note-description {
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.note-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: flex-end;
+}
+
+.note-actions button {
+  padding-inline: 0.75rem;
+  font-size: 0.85rem;
+}
+
+/* Mensajes de estado con clases */
+.status-bar.info {
+  color: #1d4ed8;
+}
+
+.status-bar.error {
+  color: #b91c1c;
+}
+
+.status-bar.success {
+  color: #15803d;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .app-container {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  .note-item {
+    flex-direction: column;
+  }
+
+  .note-actions {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+}
